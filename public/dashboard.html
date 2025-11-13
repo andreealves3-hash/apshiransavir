@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sistema de Biblioteca</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <h2>📚 Sistema de Biblioteca</h2>
+      </div>
+      <div class="nav-user">
+        <span id="userName">Usuário</span>
+        <button class="btn btn-sm btn-danger" onclick="logout()">Sair</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Painel de Controle</h1>
+      <p>Gerencie usuários, livros e empréstimos</p>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('usuarios', this)">👥 Usuários</button>
+      <button class="tab-btn" onclick="showTab('livros', this)">📖 Livros</button>
+      <button class="tab-btn" onclick="showTab('autores', this)">✍️ Autores</button>
+      <button class="tab-btn" onclick="showTab('emprestimos', this)">📋 Empréstimos</button>
+    </div>
+
+    <!-- Tab: Usuários -->
+    <div id="tabUsuarios" class="tab-content active">
+      <div class="card">
+        <div class="card-header">
+          <h2>👥 Gerenciar Usuários</h2>
+        </div>
+        <div class="card-body">
+          <form id="formUsuario" class="form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="usuarioNome">Nome Completo</label>
+                <input type="text" id="usuarioNome" name="nome" placeholder="Nome completo" required>
+              </div>
+              <div class="form-group">
+                <label for="usuarioSenha">Senha</label>
+                <input type="password" id="usuarioSenha" name="senha" placeholder="Senha" required>
+              </div>
+              <div class="form-group">
+                <label>&nbsp;</label>
+                <button type="submit" class="btn btn-primary">➕ Cadastrar Usuário</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="search-box">
+            <input type="text" id="searchUsuario" placeholder="🔍 Buscar usuário..." onkeyup="filterUsuarios()">
+          </div>
+
+          <div id="mensagemUsuario" class="mensagem"></div>
+          <div id="listaUsuarios" class="lista"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Livros -->
+    <div id="tabLivros" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>📖 Gerenciar Livros</h2>
+        </div>
+        <div class="card-body">
+          <form id="formLivro" class="form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="livroTitulo">Título</label>
+                <input type="text" id="livroTitulo" name="titulo" placeholder="Título do livro" required>
+              </div>
+              <div class="form-group">
+                <label for="livroAutor">Autor</label>
+                <input type="text" id="livroAutor" name="autor" placeholder="Nome do autor" required>
+              </div>
+              <div class="form-group">
+                <label>&nbsp;</label>
+                <button type="submit" class="btn btn-primary">➕ Cadastrar Livro</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="search-box">
+            <input type="text" id="searchLivro" placeholder="🔍 Buscar livro..." onkeyup="filterLivros()">
+          </div>
+
+          <div class="filters">
+            <label>
+              <input type="radio" name="filtroStatus" value="todos" checked onchange="filterLivros()"> Todos
+            </label>
+            <label>
+              <input type="radio" name="filtroStatus" value="disponivel" onchange="filterLivros()"> Disponíveis
+            </label>
+            <label>
+              <input type="radio" name="filtroStatus" value="emprestado" onchange="filterLivros()"> Emprestados
+            </label>
+          </div>
+
+          <div id="mensagemLivro" class="mensagem"></div>
+          <div id="listaLivros" class="grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Autores -->
+    <div id="tabAutores" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>✍️ Gerenciar Autores</h2>
+        </div>
+        <div class="card-body">
+          <form id="formAutor" class="form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="autorNome">Nome do Autor</label>
+                <input type="text" id="autorNome" name="nome" placeholder="Nome completo do autor" required>
+              </div>
+              <div class="form-group">
+                <label for="autorNacionalidade">Nacionalidade</label>
+                <input type="text" id="autorNacionalidade" name="nacionalidade" placeholder="Ex: Brasileiro, Português...">
+              </div>
+              <div class="form-group">
+                <label for="autorDataNascimento">Data de Nascimento</label>
+                <input type="date" id="autorDataNascimento" name="data_nascimento">
+              </div>
+              <div class="form-group">
+                <label>&nbsp;</label>
+                <button type="submit" class="btn btn-primary">➕ Cadastrar Autor</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="search-box">
+            <input type="text" id="searchAutor" placeholder="🔍 Buscar autor..." onkeyup="filterAutores()">
+          </div>
+
+          <div id="mensagemAutor" class="mensagem"></div>
+          <div id="listaAutores" class="lista"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Empréstimos -->
+    <div id="tabEmprestimos" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>📋 Gerenciar Empréstimos</h2>
+        </div>
+        <div class="card-body">
+          <form id="formEmprestimo" class="form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="selectUsuario">Usuário</label>
+                <select id="selectUsuario" name="id_usuario" required>
+                  <option value="">Selecione um usuário...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="selectLivro">Livro</label>
+                <select id="selectLivro" name="id_livro" required>
+                  <option value="">Selecione um livro disponível...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>&nbsp;</label>
+                <button type="submit" class="btn btn-success">📤 Realizar Empréstimo</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="search-box">
+            <input type="text" id="searchEmprestimo" placeholder="🔍 Buscar empréstimo..." onkeyup="filterEmprestimos()">
+          </div>
+
+          <div class="filters" style="margin-top: 15px;">
+            <label>
+              <input type="radio" name="filtroEmprestimo" value="todos" checked onchange="filterEmprestimos()"> Todos
+            </label>
+            <label>
+              <input type="radio" name="filtroEmprestimo" value="ativos" onchange="filterEmprestimos()"> Apenas Emprestados
+            </label>
+            <label>
+              <input type="radio" name="filtroEmprestimo" value="devolvidos" onchange="filterEmprestimos()"> Apenas Devolvidos
+            </label>
+          </div>
+
+          <div id="mensagemEmprestimo" class="mensagem"></div>
+          <div id="listaEmprestimos" class="lista"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Edição -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle">Editar</h3>
+      <form id="formEdit" class="form">
+        <div id="modalBody"></div>
+        <button type="submit" class="btn btn-primary">💾 Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/public/dashboard.js"></script>
+</body>
+</html>
+

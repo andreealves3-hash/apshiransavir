@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - Sistema de Biblioteca</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>📚 Biblioteca</h1>
+        <p>Crie sua conta</p>
+      </div>
+      
+      <form id="formCadastro" class="auth-form">
+        <div id="mensagemCadastro" class="mensagem"></div>
+        
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required autofocus>
+        </div>
+        
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" placeholder="Digite uma senha segura" required minlength="4">
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmarSenha">Confirmar Senha</label>
+          <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Confirme sua senha" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+        
+        <div class="auth-footer">
+          <p>Já tem uma conta? <a href="/public/login.html">Faça login</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <script src="/public/auth.js"></script>
+</body>
+</html>
+

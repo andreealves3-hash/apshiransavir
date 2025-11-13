@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Biblioteca</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 Sistema de Biblioteca</h1>
+      <p class="subtitle">Gerencie usuários, livros e empréstimos</p>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>👥 Usuários</h2>
+        <button class="btn-toggle" onclick="toggleSection('usuarios')">▼</button>
+      </div>
+      <div class="card-content" id="sectionUsuarios">
+        <form id="formUsuario" class="form">
+          <div class="form-group">
+            <input type="text" name="nome" placeholder="Nome completo" required>
+          </div>
+          <div class="form-group">
+            <input type="password" name="senha" placeholder="Senha" required>
+          </div>
+          <button type="submit" class="btn btn-primary">➕ Cadastrar Usuário</button>
+        </form>
+        <div class="search-box">
+          <input type="text" id="searchUsuario" placeholder="🔍 Buscar usuário..." onkeyup="filterUsuarios()">
+        </div>
+        <div id="mensagemUsuario" class="mensagem"></div>
+        <ul id="listaUsuarios" class="lista"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>📖 Livros</h2>
+        <button class="btn-toggle" onclick="toggleSection('livros')">▼</button>
+      </div>
+      <div class="card-content" id="sectionLivros">
+        <form id="formLivro" class="form">
+          <div class="form-group">
+            <input type="text" name="titulo" placeholder="Título do livro" required>
+          </div>
+          <div class="form-group">
+            <input type="text" name="autor" placeholder="Autor" required>
+          </div>
+          <button type="submit" class="btn btn-primary">➕ Cadastrar Livro</button>
+        </form>
+        <div class="search-box">
+          <input type="text" id="searchLivro" placeholder="🔍 Buscar livro..." onkeyup="filterLivros()">
+        </div>
+        <div class="filters">
+          <label>
+            <input type="radio" name="filtroStatus" value="todos" checked onchange="filterLivros()"> Todos
+          </label>
+          <label>
+            <input type="radio" name="filtroStatus" value="disponivel" onchange="filterLivros()"> Disponíveis
+          </label>
+          <label>
+            <input type="radio" name="filtroStatus" value="emprestado" onchange="filterLivros()"> Emprestados
+          </label>
+        </div>
+        <div id="mensagemLivro" class="mensagem"></div>
+        <div id="listaLivros" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>📋 Empréstimos</h2>
+        <button class="btn-toggle" onclick="toggleSection('emprestimos')">▼</button>
+      </div>
+      <div class="card-content" id="sectionEmprestimos">
+        <form id="formEmprestimo" class="form">
+          <div class="form-group">
+            <select name="id_usuario" id="selectUsuario" required>
+              <option value="">Selecione um usuário...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <select name="id_livro" id="selectLivro" required>
+              <option value="">Selecione um livro disponível...</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success">📤 Realizar Empréstimo</button>
+        </form>
+        <div class="search-box">
+          <input type="text" id="searchEmprestimo" placeholder="🔍 Buscar empréstimo..." onkeyup="filterEmprestimos()">
+        </div>
+        <div id="mensagemEmprestimo" class="mensagem"></div>
+        <ul id="listaEmprestimos" class="lista"></ul>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle">Editar</h3>
+      <form id="formEdit" class="form">
+        <div id="modalBody"></div>
+        <button type="submit" class="btn btn-primary">💾 Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/public/script.js"></script>
+</body>
+</html>
